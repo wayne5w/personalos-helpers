@@ -6,6 +6,10 @@ Neither helper is part of the app. Personal OS downloads them when you first con
 GPL-3.0-or-later. Source: https://github.com/AsamK/signal-cli/tree/v0.14.11. Text: LICENSES/GPL-3.0.txt.
 Its package also carries a Java runtime (GPL-2.0 with the Classpath Exception) and signal-cli's own libraries.
 
+## pos-telegram (tools/telegram-bridge)
+TDLib 1.8.71 (Boost Software Licence 1.0, LICENSES/BSL-1.0.txt; https://github.com/tdlib/td/tree/v1.8.71) with
+OpenSSL 3.5.10 (Apache-2.0, LICENSES/Apache-2.0.txt) linked in.
+
 ## pos-whatsapp (tools/whatsapp-bridge)
 GPL-3.0, because it links go.mau.fi/libsignal. Text: LICENSES/GPL-3.0.txt. Source: published beside each download.
 Licences of what it links: LICENSES/whatsapp-helper-notices.txt.

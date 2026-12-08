@@ -13,3 +13,19 @@ whatsapp-helper-notices.txt. Each published version has a release here with its 
 Unmodified [signal-cli 0.14.11](https://github.com/AsamK/signal-cli/tree/v0.14.11) (GPL-3.0-or-later); the bundled
 libraries are re-signed for Apple notarization. It ships with a trimmed Eclipse Temurin 25.0.5.1+2 Java runtime
 (GPL-2.0 with the Classpath Exception; source: https://github.com/adoptium/jdk25u). Not affiliated with Signal.
+
+## pos-telegram (telegram/)
+A pipe between Personal OS and [TDLib](https://github.com/tdlib/td/tree/v1.8.71) (commit b04fce43, Boost Software
+Licence 1.0), with [OpenSSL 3.5.10](https://github.com/openssl/openssl/releases/tag/openssl-3.5.10) (Apache-2.0) linked
+in. Both unmodified; licence texts in telegram/. Not affiliated with Telegram.
+
+For each processor (arm64, x86_64), in folders of your choosing:
+
+    ./Configure darwin64-<arch>-cc no-shared no-tests no-docs no-module -mmacosx-version-min=15.0 --prefix=<openssl>
+    make build_libs && make install_dev
+    cmake -S td -B build-td -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=<tdlib> -DCMAKE_OSX_ARCHITECTURES=<arch> \
+      -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 -DOPENSSL_ROOT_DIR=<openssl> -DOPENSSL_USE_STATIC_LIBS=ON
+    cmake --build build-td --target install
+    cmake -S telegram -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=<arch> -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 \
+      -DCMAKE_PREFIX_PATH=<tdlib> -DOPENSSL_ROOT_DIR=<openssl> -DOPENSSL_USE_STATIC_LIBS=ON
+    cmake --build build
